@@ -1,12 +1,13 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class ContractProcesser : MonoBehaviour
 {
-    [SerializeField] CandidateObject _currentCandidate;
+    CandidateObject _currentCandidate;
 
-    public UnityEvent UE_newCandidate;
+    public UnityEvent<ContractVariables> UE_presentContract;
 
     void Start()
     {
@@ -18,8 +19,5 @@ public class ContractProcesser : MonoBehaviour
     {
         
     }
-    public void setCandidate(CandidateObject _newCandidate)
-    {
-        UE_newCandidate?.Invoke();
-    }
+   
 }

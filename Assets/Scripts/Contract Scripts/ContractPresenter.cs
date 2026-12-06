@@ -5,10 +5,11 @@ public class ContractPresenter : MonoBehaviour
 {
 
     [Header("Candidate Object")]
-    [SerializeField] CandidateObject _candidateObject;
+    [SerializeField] CandidateProcessor _candidateProcesser;
 
     [Header("Contract References")]
     [Space(5.5f)]
+    [SerializeField] ContractProcesser _contractProcesser;
 
     [Header("Dropdown Values")]
     [SerializeField] TMP_Dropdown _payDropdown;
@@ -21,25 +22,40 @@ public class ContractPresenter : MonoBehaviour
     [SerializeField] TextMeshProUGUI _candidateLength;
     [SerializeField] TextMeshProUGUI _candidateBenefit;
 
+    contractPay conPay;
+    contractLength conLen;
+    contractBenefits conBene;
+
+    private void Start()
+    {
+        _candidateProcesser.UE_newCandidate.AddListener(setContractVaribles);
+    }
+
     public void payChange(int payIndex)
     {
         Debug.Log(payIndex);
+        conPay = (contractPay)payIndex + 1;
     }
 
     public void lengthChange(int lengthIndex)
     {
         Debug.Log(lengthIndex);
+        conLen = (contractLength)lengthIndex + 1;
     }
     public void benefitsChange(int benefitsIndex)
     {
         Debug.Log(benefitsIndex);
+        conBene = (contractBenefits)benefitsIndex + 1;
+    }
+    
+    public void confirmContract()
+    {
+        ContractVariables contractVariables = new ContractVariables(conPay, conLen, conBene);
+        _contractProcesser.UE_presentContract.Invoke(contractVariables);
     }
 
-    private void OnValidate()
-    {
-        setContractVaribles();
-    }
-    void setContractVaribles()
+    
+    void setContractVaribles(CandidateObject _candidateObject)
     {
         _candidateName.text = _candidateObject.candidateName;
         _candidatePay.text = _candidateObject.desiredPay.ToString();
