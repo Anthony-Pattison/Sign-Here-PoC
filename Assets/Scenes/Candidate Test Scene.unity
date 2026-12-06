@@ -2230,13 +2230,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 787688491}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21922386, y: -0, z: -0, w: 0.9756747}
-  m_LocalPosition: {x: 0.12, y: 2.66, z: -2.49}
+  m_LocalRotation: {x: 0.6776908, y: -0, z: -0, w: 0.73534703}
+  m_LocalPosition: {x: 0.04, y: 3.02, z: -0.19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 25.327, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 85.327, y: 0, z: 0}
 --- !u!114 &787688495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3364,7 +3364,19 @@ MonoBehaviour:
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1844910082}
+        m_TargetAssemblyTypeName: ContractPresenter, Assembly-CSharp
+        m_MethodName: payChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1078858034
 MonoBehaviour:
@@ -3752,7 +3764,19 @@ MonoBehaviour:
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1844910082}
+        m_TargetAssemblyTypeName: ContractPresenter, Assembly-CSharp
+        m_MethodName: lengthChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1196626947
 MonoBehaviour:
@@ -4189,7 +4213,19 @@ MonoBehaviour:
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1844910082}
+        m_TargetAssemblyTypeName: ContractPresenter, Assembly-CSharp
+        m_MethodName: benefitsChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1246887859
 MonoBehaviour:
@@ -5820,7 +5856,7 @@ GameObject:
   - component: {fileID: 1844910081}
   - component: {fileID: 1844910082}
   m_Layer: 0
-  m_Name: Contract
+  m_Name: Contract Presenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5856,6 +5892,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Contract
   _candidateObject: {fileID: 11400000, guid: 0ea568485a3ce7f4a990e2ac1f32c357, type: 2}
+  _payDropdown: {fileID: 1078858033}
+  _lengthDropdown: {fileID: 1196626946}
+  _benefitsDropdown: {fileID: 1246887858}
   _candidateName: {fileID: 933612808}
   _candidatePay: {fileID: 142666990}
   _candidateLength: {fileID: 1131346694}

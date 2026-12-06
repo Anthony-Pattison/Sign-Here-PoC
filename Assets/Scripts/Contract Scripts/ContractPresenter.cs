@@ -1,28 +1,38 @@
 using TMPro;
 using UnityEngine;
 
-public class Contract : MonoBehaviour
+public class ContractPresenter : MonoBehaviour
 {
 
     [Header("Candidate Object")]
     [SerializeField] CandidateObject _candidateObject;
 
     [Header("Contract References")]
+    [Space(5.5f)]
+
+    [Header("Dropdown Values")]
+    [SerializeField] TMP_Dropdown _payDropdown;
+    [SerializeField] TMP_Dropdown _lengthDropdown;
+    [SerializeField] TMP_Dropdown _benefitsDropdown;
+
+    [Header("Text for displaying")]
     [SerializeField] TextMeshProUGUI _candidateName;
     [SerializeField] TextMeshProUGUI _candidatePay;
     [SerializeField] TextMeshProUGUI _candidateLength;
     [SerializeField] TextMeshProUGUI _candidateBenefit;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void payChange(int payIndex)
     {
-        
+        Debug.Log(payIndex);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void lengthChange(int lengthIndex)
     {
-        
+        Debug.Log(lengthIndex);
+    }
+    public void benefitsChange(int benefitsIndex)
+    {
+        Debug.Log(benefitsIndex);
     }
 
     private void OnValidate()
