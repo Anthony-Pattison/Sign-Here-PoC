@@ -42,8 +42,8 @@ public class DayFinished : MonoBehaviour
         
     }
 
-    public IEnumerator DailyScore()
-    {
+    //public IEnumerator DailyScore()
+    //{
 
-    }
+    //}
 }
