@@ -8,13 +8,17 @@ public class PhysicalMemo : MonoBehaviour
     [SerializeField] Canvas memoCanvas;
     [SerializeField] TMP_Text textbox;
     private bool justOpened = false;
+    [SerializeField] bool isContract;
     private void Start()
     {
-        textbox.text = memoInfo.Text.ToString();
+        if(memoInfo != null)
+        {
+            textbox.text = memoInfo.Text.ToString();
+        }
     }
     private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && !justOpened) memoCanvas.enabled = false;
+        if (Mouse.current.leftButton.wasPressedThisFrame && !justOpened && !isContract) memoCanvas.enabled = false;
         justOpened = false;
     }
     private void OnMouseDown()

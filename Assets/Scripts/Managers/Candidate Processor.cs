@@ -26,17 +26,17 @@ public class CandidateProcessor : MonoBehaviour
 
     private void OnValidate()
     {
-        setCandidate();
+        setCandidate(_currentCandidate);
     }
     [ContextMenu("Trigger state")]
-    public void triggerDialuge()
+    public void triggerStart()
     {
         UE_changeCandidateState.Invoke(triggerState);
     }
 
-    public void setCandidate()
+    public void setCandidate(CandidateObject newCandidate)
     {
-        UE_newCandidate?.Invoke(_currentCandidate);
+        UE_newCandidate?.Invoke(newCandidate);
     }
 
     private void validateContract(ContractVariables incomingContract)
@@ -50,5 +50,10 @@ public class CandidateProcessor : MonoBehaviour
         Debug.Log($"after math {payValue} {lenValue} {beneValue}");
         float finalEvaluation = (payValue + lenValue + beneValue) / 3;
         satisfactionValue = finalEvaluation;
+    }
+
+    public bool accepted()
+    {
+        return satisfactionValue >= 1;
     }
 }

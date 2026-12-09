@@ -10,6 +10,7 @@ public class PlaceHolderData : MonoBehaviour
 
     //Script Functionality:
     // Holds place holder data for the day finished script.
+    public static PlaceHolderData Instance;
 
     [Header("References")]
     public GameObject[] UI;
@@ -22,6 +23,7 @@ public class PlaceHolderData : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
         //PLACEHOLDER DATA FOR NOW, WILL BE REPLACED WITH FINAL VALUES FROM OTHER SCRIPTS
         reachedSalary = 90; //$90k salary
         reachedBenefits = 2; // 2/3 benefits agreed on

@@ -5,6 +5,7 @@ using UnityEngine.Events;
 
 public class CandidateMovement : MonoBehaviour
 {
+    [SerializeField] ContractSender _contractSender;
     [SerializeField] Transform windowPosition, leavePosition;
     [SerializeField] float timeToReachPosition;
     public static Action OnBellRing, OnEvaluateContract;
@@ -21,6 +22,12 @@ public class CandidateMovement : MonoBehaviour
             ClearAction(OnEvaluateContract);
         };
     }
+
+    public void HandleEvaluateContract()
+    {
+        OnEvaluateContract?.Invoke();
+    }
+
     private void StartWalking(Vector3 destination)
     {
         Debug.Log("Called walking");
@@ -37,7 +44,17 @@ public class CandidateMovement : MonoBehaviour
             transform.position = Vector3.Lerp(startPos, destination, timePassed/timeToReachPosition);
             yield return null;
         }
+        if (destination == windowPosition.position)
+        {
+            CandidateProcessor.instance.UE_changeCandidateState.Invoke(candidateState.IntroducingDialogue);
+            _contractSender.SendContract();
+        } else
+        {
+            PlaceHolderData.Instance.CompleteDayUI();
+        }
+        
     }
+
     private void ClearAction(Action _action)
     {
         Debug.Log("Called clear event");

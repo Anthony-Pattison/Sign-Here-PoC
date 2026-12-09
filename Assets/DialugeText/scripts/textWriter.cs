@@ -49,6 +49,7 @@ public class textWriter : MonoBehaviour
     public IEnumerator writeText()
     {
         bool textWriting = true;
+        doneDisplaying = false;
         float timerPerLetter = timePerCharacter;
         speakerNameTextBox.text = speakerName;
         while (textWriting)
@@ -105,6 +106,7 @@ public class textWriter : MonoBehaviour
         }
         // turn both the confirm image off an turn the animation off
         setAnimator(animationConfirm, animBoolName, false);
+        doneDisplaying = true;
         uiText.text = "";
     }
 

@@ -1,8 +1,12 @@
+using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ContractPresenter : MonoBehaviour
 {
+    [SerializeField] textWriter _textWriter;
+    [SerializeField] CandidateMovement _candidateMovement;
 
     [Header("Candidate Object")]
     [SerializeField] CandidateProcessor _candidateProcesser;
@@ -47,14 +51,41 @@ public class ContractPresenter : MonoBehaviour
         Debug.Log(benefitsIndex);
         conBene = (contractBenefits)benefitsIndex + 1;
     }
-    
+
+    public void endCandidate()
+    {
+        candidateState state = candidateState.None;
+
+        if (CandidateProcessor.instance.accepted())
+        {
+            state = candidateState.ExitDialogueSucceed;
+        }
+        else
+        {
+            state = candidateState.ExitDialogueFail;
+        }
+
+        CandidateProcessor.instance.UE_changeCandidateState.Invoke(state);
+        StartCoroutine(text());
+    }
+
+    IEnumerator text()
+    {
+        while (!_textWriter.doneDisplaying)
+        {
+            yield return null;
+        }
+        _candidateMovement.HandleEvaluateContract();
+
+    }
+
     public void confirmContract()
     {
         ContractVariables contractVariables = new ContractVariables(conPay, conLen, conBene);
         _contractProcesser.UE_presentContract.Invoke(contractVariables);
     }
 
-    
+
     void setContractVaribles(CandidateObject _candidateObject)
     {
         _candidateName.text = _candidateObject.candidateName;

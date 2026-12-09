@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class DayFinished : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class DayFinished : MonoBehaviour
     // When a day is finished, script will collect canidate final choices and cumulate values into a presented bar 
     // that shows player final results for the day. Script takes placeholder information from other scripts for now and waits for functionality
     //other scripts
+    [SerializeField] string nextSceneName;
 
     [Header("References")]
     PlaceHolderData placeHolderData;
@@ -103,6 +105,7 @@ public class DayFinished : MonoBehaviour
         }
         scoreText.text = "SCORE: " + finalScore;
         StartCoroutine(Shake(scoreText.rectTransform));
+        StartCoroutine(EndDay());
     }
 
     //Shows one "quota vs reached" line, then adds its result to the bar
@@ -179,5 +182,10 @@ public class DayFinished : MonoBehaviour
             yield return null;
         }
         rect.localScale = Vector3.one;
+    }
+    IEnumerator EndDay()
+    {
+        yield return new WaitForSeconds(3);
+        if (nextSceneName != "") SceneManager.LoadScene(nextSceneName);
     }
 }

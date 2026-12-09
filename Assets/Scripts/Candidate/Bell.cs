@@ -34,5 +34,6 @@ public class Bell : MonoBehaviour
             timePassed += Time.deltaTime;
             yield return null;
         }
+        this.enabled = false;
     }
 }
