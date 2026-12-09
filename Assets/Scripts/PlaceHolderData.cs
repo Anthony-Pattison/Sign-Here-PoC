@@ -13,6 +13,7 @@ public class PlaceHolderData : MonoBehaviour
 
     [Header("References")]
     public GameObject[] UI;
+    public DayFinished dayFinished;
 
     [Header("Variables")]
     public int reachedSalary;
@@ -37,5 +38,6 @@ public class PlaceHolderData : MonoBehaviour
     {
         UI[0].SetActive(false);
         UI[1].SetActive(true);
+        dayFinished.StartDailyScore();
     }
 }
