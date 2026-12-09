@@ -1973,7 +1973,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849f75cc96bf7314d8447a430b16c6b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayFinished
-  placeHolderData: {fileID: 0}
   shakeTexts:
   - {fileID: 900000011}
   shakeDuration: 0.25
@@ -1988,9 +1987,6 @@ MonoBehaviour:
   - {fileID: 900000072}
   - {fileID: 900000082}
   scoreText: {fileID: 900000052}
-  quotaSalary: 0
-  quotaBenefits: 0
-  quotaLength: 0
 --- !u!4 &939266829
 Transform:
   m_ObjectHideFlags: 0
