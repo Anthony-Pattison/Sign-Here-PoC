@@ -1,13 +1,23 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class CandidateProcessor : MonoBehaviour
 {
+    public static CandidateProcessor instance;
     [SerializeField] CandidateObject _currentCandidate;
     [SerializeField] ContractProcesser _processer;
 
     public UnityEvent<CandidateObject> UE_newCandidate;
+    public UnityEvent<candidateState> UE_changeCandidateState;
     public float satisfactionValue;
+
+    [Header("debuging")]
+    [SerializeField] candidateState triggerState;
+    private void Awake()
+    {
+        instance = this;
+    }
 
     private void Start()
     {
@@ -17,6 +27,11 @@ public class CandidateProcessor : MonoBehaviour
     private void OnValidate()
     {
         setCandidate();
+    }
+    [ContextMenu("Trigger state")]
+    public void triggerDialuge()
+    {
+        UE_changeCandidateState.Invoke(triggerState);
     }
 
     public void setCandidate()
