@@ -9,4 +9,10 @@ public class CandidateObject : ScriptableObject
     public contractPay desiredPay = contractPay.None;
     public contractLength desiredLenght = contractLength.None;
     public contractBenefits desiredBenefits = contractBenefits.None;
+    public float desperationThreshold = 0.0f;
+
+    public ContractVariables candidateVariables()
+    {
+        return new ContractVariables(desiredPay, desiredLenght, desiredBenefits);
+    }
 }

@@ -39,17 +39,26 @@ public class ContractPresenter : MonoBehaviour
     {
         Debug.Log(payIndex);
         conPay = (contractPay)payIndex + 1;
+        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
     }
 
     public void lengthChange(int lengthIndex)
     {
         Debug.Log(lengthIndex);
         conLen = (contractLength)lengthIndex + 1;
+        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
     }
+
     public void benefitsChange(int benefitsIndex)
     {
         Debug.Log(benefitsIndex);
         conBene = (contractBenefits)benefitsIndex + 1;
+        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
+    }
+
+    private ContractVariables currentCandidateVaribles()
+    {
+        return _candidateProcesser.getCurrentCandidate().candidateVariables();
     }
 
     public void endCandidate()

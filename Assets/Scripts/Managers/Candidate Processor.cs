@@ -22,8 +22,8 @@ public class CandidateProcessor : MonoBehaviour
     private void Start()
     {
         _processer.UE_presentContract.AddListener(validateContract);
+        _processer.UE_contractValueChange.AddListener(validateContract);
         UE_newCandidate?.Invoke(_currentCandidate);
-
     }
 
     private void OnValidate()
@@ -57,5 +57,9 @@ public class CandidateProcessor : MonoBehaviour
     public bool accepted()
     {
         return satisfactionValue >= 1;
+    }
+    public CandidateObject getCurrentCandidate()
+    {
+        return _currentCandidate;
     }
 }
