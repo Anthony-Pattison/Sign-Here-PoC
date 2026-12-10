@@ -14,4 +14,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDisplayManager
   textDialogues:
   - {fileID: 11400000, guid: c5ab88b0d6d773146886b5e5673e1859, type: 2}
-  - {fileID: 11400000, guid: 87489a14c73fb83408e53f2c023f74dd, type: 2}

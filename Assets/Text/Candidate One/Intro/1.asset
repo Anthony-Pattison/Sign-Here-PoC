@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 1
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
-  nameOfSpeaker: Bill
-  Dialague: Hey whats up, I need a job.
+  nameOfSpeaker: Yulia Petrescu
+  Dialague: "Hello I\u2019m here for the contract position."

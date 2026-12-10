@@ -22,6 +22,8 @@ public class CandidateProcessor : MonoBehaviour
     private void Start()
     {
         _processer.UE_presentContract.AddListener(validateContract);
+        UE_newCandidate?.Invoke(_currentCandidate);
+
     }
 
     private void OnValidate()

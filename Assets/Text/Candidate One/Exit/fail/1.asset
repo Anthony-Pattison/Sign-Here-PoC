@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 1
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
-  nameOfSpeaker: Bill
-  Dialague: Okay whatever.
+  nameOfSpeaker: Yulia Petrescu
+  Dialague: It seems we are at an impasse. Best of luck filling the position.

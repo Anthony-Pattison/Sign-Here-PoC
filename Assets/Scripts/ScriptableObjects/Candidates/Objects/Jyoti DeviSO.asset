@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f65385a7e912d1a449ab76cbef27097e, type: 3}
-  m_Name: TimSO
+  m_Name: Jyoti DeviSO
   m_EditorClassIdentifier: Assembly-CSharp::CandidateObject
-  candidateName: Tim Mark
+  candidateName: Jyoti Devi
   desiredPay: 1
-  desiredLenght: 3
-  desiredBenefits: 1
+  desiredLenght: 1
+  desiredBenefits: 3

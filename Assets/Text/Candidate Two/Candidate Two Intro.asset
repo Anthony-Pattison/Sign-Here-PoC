@@ -9,10 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f65385a7e912d1a449ab76cbef27097e, type: 3}
-  m_Name: MarkSO
-  m_EditorClassIdentifier: Assembly-CSharp::CandidateObject
-  candidateName: Mark John
-  desiredPay: 1
-  desiredLenght: 1
-  desiredBenefits: 3
+  m_Script: {fileID: 11500000, guid: e5f7b8e9e0d1b3544a5e74cc41a539bd, type: 3}
+  m_Name: Candidate Two Intro
+  m_EditorClassIdentifier: Assembly-CSharp::textDisplayManager
+  textDialogues:
+  - {fileID: 11400000, guid: 0fe6317f0e4b6fa4e88f2f2b7ab9f386, type: 2}

@@ -6546,7 +6546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ecc122f2b8d046438f165adcb7cf475, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CandidateProcessor
-  _currentCandidate: {fileID: 11400000, guid: 81eed03c97dcc7d4ebe95c4df1cb4b3c, type: 2}
+  _currentCandidate: {fileID: 11400000, guid: 6400fad40fb158f4ca70874e35490e5f, type: 2}
   _processer: {fileID: 585989994}
   UE_newCandidate:
     m_PersistentCalls:
@@ -11647,9 +11647,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandidateDialogue
   _currentState: 1
   _textWritter: {fileID: 1802640176}
-  _introText: {fileID: 11400000, guid: 3f30fc751727b374b80fa4b5f46dbad5, type: 2}
-  _exitSucceedText: {fileID: 11400000, guid: 04686580b592f024983e0ee4878fe5b9, type: 2}
-  _exitFailedText: {fileID: 11400000, guid: 8ded567462c361a4e97a25a8d1ab3421, type: 2}
+  _introText: {fileID: 11400000, guid: 985ea3ff012a9b349a4aedc8c33a8404, type: 2}
+  _exitSucceedText: {fileID: 11400000, guid: 15888c44582b4b34dbe90f4b3b701632, type: 2}
+  _exitFailedText: {fileID: 11400000, guid: 83659042bd1eb40439755849069e2c12, type: 2}
 --- !u!4 &2022224673
 Transform:
   m_ObjectHideFlags: 0
