@@ -22,7 +22,6 @@ public class CandidateProcessor : MonoBehaviour
     private void Start()
     {
         _processer.UE_presentContract.AddListener(validateContract);
-        _processer.UE_contractValueChange.AddListener(validateContract);
         UE_newCandidate?.Invoke(_currentCandidate);
     }
 
@@ -41,7 +40,7 @@ public class CandidateProcessor : MonoBehaviour
         UE_newCandidate?.Invoke(newCandidate);
     }
 
-    private void validateContract(ContractVariables incomingContract)
+    public void validateContract(ContractVariables incomingContract)
     {
         ContractVariables candidatesVariables = new ContractVariables(_currentCandidate.desiredPay, _currentCandidate.desiredLenght, _currentCandidate.desiredBenefits);
         Debug.Log($"before math {candidatesVariables.payValue} {incomingContract.payValue}");

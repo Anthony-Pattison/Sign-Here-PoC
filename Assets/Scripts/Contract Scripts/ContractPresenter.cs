@@ -7,6 +7,7 @@ public class ContractPresenter : MonoBehaviour
 {
     [SerializeField] textWriter _textWriter;
     [SerializeField] CandidateMovement _candidateMovement;
+    [SerializeField] SatisfactionBar _bar;
 
     [Header("Candidate Object")]
     [SerializeField] CandidateProcessor _candidateProcesser;
@@ -39,23 +40,28 @@ public class ContractPresenter : MonoBehaviour
     {
         Debug.Log(payIndex);
         conPay = (contractPay)payIndex + 1;
-        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
+        saifactionBarEvaluate();
     }
 
     public void lengthChange(int lengthIndex)
     {
         Debug.Log(lengthIndex);
         conLen = (contractLength)lengthIndex + 1;
-        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
+        saifactionBarEvaluate();
     }
 
     public void benefitsChange(int benefitsIndex)
     {
         Debug.Log(benefitsIndex);
         conBene = (contractBenefits)benefitsIndex + 1;
-        _contractProcesser.UE_contractValueChange.Invoke(currentCandidateVaribles());
+        saifactionBarEvaluate();
     }
 
+    private void saifactionBarEvaluate()
+    {
+        _candidateProcesser.validateContract(getContract());
+        _bar.UE_satisfactionBarChange.Invoke(_candidateProcesser.satisfactionValue);
+    }
     private ContractVariables currentCandidateVaribles()
     {
         return _candidateProcesser.getCurrentCandidate().candidateVariables();
@@ -102,5 +108,9 @@ public class ContractPresenter : MonoBehaviour
         _candidatePay.text = _candidateObject.desiredPay.ToString();
         _candidateLength.text = _candidateObject.desiredLenght.ToString();
         _candidateBenefit.text = _candidateObject.desiredBenefits.ToString();
+    }
+    public ContractVariables getContract()
+    {
+        return new ContractVariables(conPay, conLen, conBene);
     }
 }

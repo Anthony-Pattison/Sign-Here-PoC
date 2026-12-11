@@ -16,3 +16,4 @@ MonoBehaviour:
   desiredPay: 1
   desiredLenght: 3
   desiredBenefits: 1
+  desperationThreshold: 0.25
