@@ -1,4 +1,4 @@
-public enum contractPay
+public enum Pay
 {
     None,
     Low,
@@ -6,7 +6,7 @@ public enum contractPay
     High,
 }
 
-public enum contractLength
+public enum Length
 {
     None,
     Short,
@@ -14,7 +14,7 @@ public enum contractLength
     Long,
 }
 
-public enum contractBenefits
+public enum Benefits
 {
     None = 1,
     Some = 2,

@@ -5,15 +5,15 @@ using UnityEngine.Events;
 public class CandidateProcessor : MonoBehaviour
 {
     public static CandidateProcessor instance;
-    [SerializeField] CandidateObject _currentCandidate;
+    [SerializeField] CandidateData _currentCandidate;
     [SerializeField] ContractProcesser _processer;
 
-    public UnityEvent<CandidateObject> UE_newCandidate;
-    public UnityEvent<candidateState> UE_changeCandidateState;
+    public UnityEvent<CandidateData> UE_newCandidate;
+    public UnityEvent<CandidateState> UE_changeCandidateState;
     public float satisfactionValue;
 
-    [Header("debuging")]
-    [SerializeField] candidateState triggerState;
+    [Header("debugging")]
+    [SerializeField] CandidateState triggerState;
     private void Awake()
     {
         instance = this;
@@ -21,26 +21,26 @@ public class CandidateProcessor : MonoBehaviour
 
     private void Start()
     {
-        _processer.UE_presentContract.AddListener(validateContract);
+        _processer.UE_presentContract.AddListener(ValidateContract);
         UE_newCandidate?.Invoke(_currentCandidate);
     }
 
     private void OnValidate()
     {
-        setCandidate(_currentCandidate);
+        SetCandidate(_currentCandidate);
     }
     [ContextMenu("Trigger state")]
-    public void triggerStart()
+    public void TriggerState()
     {
         UE_changeCandidateState.Invoke(triggerState);
     }
 
-    public void setCandidate(CandidateObject newCandidate)
+    public void SetCandidate(CandidateData newCandidate)
     {
         UE_newCandidate?.Invoke(newCandidate);
     }
 
-    public void validateContract(ContractVariables incomingContract)
+    public void ValidateContract(ContractVariables incomingContract)
     {
         ContractVariables candidatesVariables = new ContractVariables(_currentCandidate.desiredPay, _currentCandidate.desiredLenght, _currentCandidate.desiredBenefits);
         Debug.Log($"before math {candidatesVariables.payValue} {incomingContract.payValue}");
@@ -52,12 +52,11 @@ public class CandidateProcessor : MonoBehaviour
         float finalEvaluation = (payValue + lenValue + beneValue) / 3;
         satisfactionValue = finalEvaluation;
     }
-
-    public bool accepted()
+    public bool Accepted()
     {
         return satisfactionValue >= 1;
     }
-    public CandidateObject getCurrentCandidate()
+    public CandidateData GetCurrentCandidate()
     {
         return _currentCandidate;
     }

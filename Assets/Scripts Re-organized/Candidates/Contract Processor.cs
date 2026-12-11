@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 public class ContractProcesser : MonoBehaviour
 {
-    CandidateObject _currentCandidate;
+    CandidateData _currentCandidate;
 
     public UnityEvent<ContractVariables> UE_presentContract;
     void Start()

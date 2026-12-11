@@ -27,9 +27,9 @@ public class ContractPresenter : MonoBehaviour
     [SerializeField] TextMeshProUGUI _candidateLength;
     [SerializeField] TextMeshProUGUI _candidateBenefit;
 
-    contractPay conPay;
-    contractLength conLen;
-    contractBenefits conBene;
+    Pay conPay;
+    Length conLen;
+    Benefits conBene;
 
     private void Start()
     {
@@ -39,45 +39,45 @@ public class ContractPresenter : MonoBehaviour
     public void payChange(int payIndex)
     {
         Debug.Log(payIndex);
-        conPay = (contractPay)payIndex + 1;
+        conPay = (Pay)payIndex + 1;
         saifactionBarEvaluate();
     }
 
     public void lengthChange(int lengthIndex)
     {
         Debug.Log(lengthIndex);
-        conLen = (contractLength)lengthIndex + 1;
+        conLen = (Length)lengthIndex + 1;
         saifactionBarEvaluate();
     }
 
     public void benefitsChange(int benefitsIndex)
     {
         Debug.Log(benefitsIndex);
-        conBene = (contractBenefits)benefitsIndex + 1;
+        conBene = (Benefits)benefitsIndex + 1;
         saifactionBarEvaluate();
     }
 
     private void saifactionBarEvaluate()
     {
-        _candidateProcesser.validateContract(getContract());
+        _candidateProcesser.ValidateContract(getContract());
         _bar.UE_satisfactionBarChange.Invoke(_candidateProcesser.satisfactionValue);
     }
     private ContractVariables currentCandidateVaribles()
     {
-        return _candidateProcesser.getCurrentCandidate().candidateVariables();
+        return _candidateProcesser.GetCurrentCandidate().candidateVariables();
     }
 
     public void endCandidate()
     {
-        candidateState state = candidateState.None;
+        CandidateState state = CandidateState.None;
 
-        if (CandidateProcessor.instance.accepted())
+        if (CandidateProcessor.instance.Accepted())
         {
-            state = candidateState.ExitDialogueSucceed;
+            state = CandidateState.ExitDialogueSucceed;
         }
         else
         {
-            state = candidateState.ExitDialogueFail;
+            state = CandidateState.ExitDialogueFail;
         }
 
         CandidateProcessor.instance.UE_changeCandidateState.Invoke(state);
@@ -101,7 +101,7 @@ public class ContractPresenter : MonoBehaviour
     }
 
 
-    void setContractVaribles(CandidateObject _candidateObject)
+    void setContractVaribles(CandidateData _candidateObject)
     {
         _candidateName.text = _candidateObject.candidateName;
         _candidateName.fontSize = 20;

@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PhysicalMemo : MonoBehaviour
+public class Document : MonoBehaviour
 {
     [SerializeField] Memo memoInfo;
     [SerializeField] Canvas memoCanvas;

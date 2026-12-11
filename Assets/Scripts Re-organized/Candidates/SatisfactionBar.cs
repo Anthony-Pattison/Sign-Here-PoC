@@ -37,7 +37,7 @@ public class SatisfactionBar : MonoBehaviour
         value = Mathf.Clamp(value, 0, 1);
         thisCor = StartCoroutine(changeValueDisplay(value, _satisfactionBarImage));
     }
-    private void setDesperation(CandidateObject person)
+    private void setDesperation(CandidateData person)
     {
         desperation = person.desperationThreshold;
         HandleDesperation(desperation);

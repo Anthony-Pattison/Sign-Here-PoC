@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
-public enum candidateState 
+public enum CandidateState 
 {
     None,
     WalkingUp,
@@ -14,7 +14,7 @@ public enum candidateState
 
 public class CandidateDialogue : MonoBehaviour
 {
-    [SerializeField] candidateState _currentState = (candidateState)1;
+    [SerializeField] CandidateState _currentState = (CandidateState)1;
     [SerializeField] textTestScript _textWritter;
 
     [Header("Text inputs")]
@@ -28,24 +28,24 @@ public class CandidateDialogue : MonoBehaviour
 
     private void Start()
     {
-       CandidateProcessor.instance.UE_changeCandidateState.AddListener(triggerDialuge);    
+       CandidateProcessor.instance.UE_changeCandidateState.AddListener(TriggerDialuge);    
     }
 
-    public void triggerDialuge(candidateState cs)
+    public void TriggerDialuge(CandidateState cs)
     {
         _currentState = cs;
 
         switch (cs)
         {
-            case candidateState.IntroducingDialogue:
-                intiTextDisplay(_textWritter, _introText);
-                _currentState = candidateState.Waiting;
+            case CandidateState.IntroducingDialogue:
+                IntiTextDisplay(_textWritter, _introText);
+                _currentState = CandidateState.Waiting;
                 break;
-            case candidateState.ExitDialogueSucceed:
-                intiTextDisplay(_textWritter, _exitSucceedText);
+            case CandidateState.ExitDialogueSucceed:
+                IntiTextDisplay(_textWritter, _exitSucceedText);
                 break;
-            case candidateState.ExitDialogueFail:
-                intiTextDisplay(_textWritter, _exitFailedText);
+            case CandidateState.ExitDialogueFail:
+                IntiTextDisplay(_textWritter, _exitFailedText);
                 break;
             default:
                 Debug.Log($"Error with candidate {gameObject.name}, missing dialuge or sate case");
@@ -53,7 +53,7 @@ public class CandidateDialogue : MonoBehaviour
         }
     }
 
-    void intiTextDisplay(textTestScript textManager, textDisplayManager textContainer)
+    void IntiTextDisplay(textTestScript textManager, textDisplayManager textContainer)
     {
         textManager.testText = textContainer;
         textManager.writeText();
