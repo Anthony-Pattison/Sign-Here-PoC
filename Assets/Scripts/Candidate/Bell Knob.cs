@@ -12,8 +12,10 @@ public class BellKnob : MonoBehaviour
     }
     public void RingBell()
     {
+        //implement sound effect here
         if(!bellAlreadyRung) CandidateMovement.OnBellRing?.Invoke();
 
+        bellAlreadyRung = true;
         if (bellRingRoutine != null) StopCoroutine(bellRingRoutine);
         bellRingRoutine = StartCoroutine(BellPressedRoutine());
     }
