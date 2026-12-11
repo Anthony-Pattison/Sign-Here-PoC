@@ -33,7 +33,7 @@ public class ContractPresenter : MonoBehaviour
 
     private void Start()
     {
-        _candidateProcesser.UE_newCandidate.AddListener(setContractVaribles);
+        _candidateProcesser.UE_NewCandidate.AddListener(setContractVaribles);
     }
 
     public void payChange(int payIndex)
@@ -71,7 +71,7 @@ public class ContractPresenter : MonoBehaviour
     {
         CandidateState state = CandidateState.None;
 
-        if (CandidateProcessor.instance.Accepted())
+        if (CandidateProcessor.Instance.Accepted())
         {
             state = CandidateState.ExitDialogueSucceed;
         }
@@ -80,7 +80,7 @@ public class ContractPresenter : MonoBehaviour
             state = CandidateState.ExitDialogueFail;
         }
 
-        CandidateProcessor.instance.UE_changeCandidateState.Invoke(state);
+        CandidateProcessor.Instance.UE_ChangeCandidateState.Invoke(state);
         StartCoroutine(text());
     }
 

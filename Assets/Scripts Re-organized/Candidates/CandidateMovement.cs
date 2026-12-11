@@ -43,7 +43,7 @@ public class CandidateMovement : MonoBehaviour
         }
         if (destination == windowPosition.position)
         {
-            CandidateProcessor.instance.UE_changeCandidateState.Invoke(CandidateState.IntroducingDialogue);
+            CandidateProcessor.Instance.UE_ChangeCandidateState.Invoke(CandidateState.IntroducingDialogue);
             _contractSender.SendContract();
         } else
         {

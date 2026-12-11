@@ -25,7 +25,7 @@ public class SatisfactionBar : MonoBehaviour
     private void Awake()
     {
         UE_satisfactionBarChange.AddListener(changeSasBar);
-        _candidateProcesser.UE_newCandidate.AddListener(setDesperation);
+        _candidateProcesser.UE_NewCandidate.AddListener(setDesperation);
         setBarColor(_lowSatisfactionColor);
     }
     void setBarColor(Color desiredColor)

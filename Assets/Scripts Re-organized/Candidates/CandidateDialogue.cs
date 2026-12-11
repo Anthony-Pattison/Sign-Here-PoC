@@ -28,7 +28,7 @@ public class CandidateDialogue : MonoBehaviour
 
     private void Start()
     {
-       CandidateProcessor.instance.UE_changeCandidateState.AddListener(TriggerDialuge);    
+       CandidateProcessor.Instance.UE_ChangeCandidateState.AddListener(TriggerDialuge);    
     }
 
     public void TriggerDialuge(CandidateState cs)

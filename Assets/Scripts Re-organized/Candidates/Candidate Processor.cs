@@ -4,25 +4,25 @@ using UnityEngine.Events;
 
 public class CandidateProcessor : MonoBehaviour
 {
-    public static CandidateProcessor instance;
+    public static CandidateProcessor Instance;
     [SerializeField] CandidateData _currentCandidate;
     [SerializeField] ContractProcesser _processer;
 
-    public UnityEvent<CandidateData> UE_newCandidate;
-    public UnityEvent<CandidateState> UE_changeCandidateState;
+    public UnityEvent<CandidateData> UE_NewCandidate;
+    public UnityEvent<CandidateState> UE_ChangeCandidateState;
     public float satisfactionValue;
 
     [Header("debugging")]
     [SerializeField] CandidateState triggerState;
     private void Awake()
     {
-        instance = this;
+        Instance = this;
     }
 
     private void Start()
     {
         _processer.UE_presentContract.AddListener(ValidateContract);
-        UE_newCandidate?.Invoke(_currentCandidate);
+        UE_NewCandidate?.Invoke(_currentCandidate);
     }
 
     private void OnValidate()
@@ -32,12 +32,12 @@ public class CandidateProcessor : MonoBehaviour
     [ContextMenu("Trigger state")]
     public void TriggerState()
     {
-        UE_changeCandidateState.Invoke(triggerState);
+        UE_ChangeCandidateState.Invoke(triggerState);
     }
 
     public void SetCandidate(CandidateData newCandidate)
     {
-        UE_newCandidate?.Invoke(newCandidate);
+        UE_NewCandidate?.Invoke(newCandidate);
     }
 
     public void ValidateContract(ContractVariables incomingContract)
