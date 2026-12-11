@@ -7,13 +7,13 @@ public class CandidateData : ScriptableObject
 
     [Header("Candidates contract terms")]
     public Pay desiredPay = Pay.None;
-    public Length desiredLenght = Length.None;
+    public Length desiredLength = Length.None;
     public Benefits desiredBenefits = Benefits.None;
     [Range(0,1)]
     public float desperationThreshold = 0.0f;
 
     public ContractVariables candidateVariables()
     {
-        return new ContractVariables(desiredPay, desiredLenght, desiredBenefits);
+        return new ContractVariables(desiredPay, desiredLength, desiredBenefits);
     }
 }

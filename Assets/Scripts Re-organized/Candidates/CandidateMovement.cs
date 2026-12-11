@@ -8,21 +8,18 @@ public class CandidateMovement : MonoBehaviour
     [SerializeField] ContractSender _contractSender;
     [SerializeField] Transform windowPosition, leavePosition;
     [SerializeField] float timeToReachPosition;
-    public static Action OnBellRing, OnEvaluateContract;
+    public static Action OnCallCandidateToWindow, OnEvaluateContract;
     private float timePassed;
     private void OnEnable()
     {
-        OnBellRing = () =>
+        OnCallCandidateToWindow = () =>
         {
             StartWalking(windowPosition.position);
-            ClearAction(OnBellRing);
         };
         OnEvaluateContract = () => {
             StartWalking(leavePosition.position);
-            ClearAction(OnEvaluateContract);
         };
     }
-
     public void HandleEvaluateContract()
     {
         OnEvaluateContract?.Invoke();
@@ -52,12 +49,5 @@ public class CandidateMovement : MonoBehaviour
         {
             PlaceHolderData.Instance.CompleteDayUI();
         }
-        
-    }
-
-    private void ClearAction(Action _action)
-    {
-        Debug.Log("Called clear event");
-        _action = null;
     }
 }

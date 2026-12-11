@@ -106,7 +106,7 @@ public class ContractPresenter : MonoBehaviour
         _candidateName.text = _candidateObject.candidateName;
         _candidateName.fontSize = 20;
         _candidatePay.text = _candidateObject.desiredPay.ToString();
-        _candidateLength.text = _candidateObject.desiredLenght.ToString();
+        _candidateLength.text = _candidateObject.desiredLength.ToString();
         _candidateBenefit.text = _candidateObject.desiredBenefits.ToString();
     }
     public ContractVariables getContract()

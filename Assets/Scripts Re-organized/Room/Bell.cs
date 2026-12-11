@@ -6,36 +6,45 @@ public class Bell : MonoBehaviour
     [Header("Animation Variables")]
     [SerializeField] float travelDepthWhenClicked, timeToTravelBack;
     [SerializeField] Transform bellTop;
-    private Vector3 restPosition;
+    private Vector3 bellTopRestPosition;
     [Header("Functionality Variables")]
     private bool bellAlreadyRung = false;
     private Coroutine bellRingRoutine;
     private void OnEnable()
     {
-        restPosition = bellTop.position;
+        bellTopRestPosition = bellTop.position;
     }
-    public void RingBell()
+    private void OnMouseDown()
     {
-        //TODO: implement sound effect here
-        if (!bellAlreadyRung) CandidateMovement.OnBellRing?.Invoke();
+        CallCandidate();
+        PlayBellAnimation();
+        PlayRingSound();
+    }
+    public void CallCandidate()
+    {
+        if (!bellAlreadyRung) CandidateMovement.OnCallCandidateToWindow?.Invoke();
 
         bellAlreadyRung = true;
-        if (bellRingRoutine != null) StopCoroutine(bellRingRoutine);
-        bellRingRoutine = StartCoroutine(BellPressedRoutine());
     }
-    private IEnumerator BellPressedRoutine()
+    private void PlayBellAnimation()
     {
-        bellTop.position = restPosition + Vector3.down * travelDepthWhenClicked;
+        if (bellRingRoutine != null) StopCoroutine(bellRingRoutine);
+        bellRingRoutine = StartCoroutine(BellAnimationRoutine());
+    }
+    private IEnumerator BellAnimationRoutine()
+    {
+        bellTop.position = bellTopRestPosition + Vector3.down * travelDepthWhenClicked;
         float timePassed = 0;
         while (timePassed < timeToTravelBack)
         {
-            bellTop.position = Vector3.Lerp(restPosition + Vector3.down * travelDepthWhenClicked, restPosition, timePassed / timeToTravelBack);
+            bellTop.position = Vector3.Lerp(bellTopRestPosition + (Vector3.down * travelDepthWhenClicked), bellTopRestPosition, (timePassed / timeToTravelBack));
             timePassed += Time.deltaTime;
             yield return null;
         }
     }
-    private void OnMouseDown()
+    private void PlayRingSound()
     {
-        RingBell();
+        //TODO: implement sound effect here
     }
+    
 }

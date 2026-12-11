@@ -42,7 +42,7 @@ public class CandidateProcessor : MonoBehaviour
 
     public void ValidateContract(ContractVariables incomingContract)
     {
-        ContractVariables candidatesVariables = new ContractVariables(_currentCandidate.desiredPay, _currentCandidate.desiredLenght, _currentCandidate.desiredBenefits);
+        ContractVariables candidatesVariables = new ContractVariables(_currentCandidate.desiredPay, _currentCandidate.desiredLength, _currentCandidate.desiredBenefits);
         Debug.Log($"before math {candidatesVariables.payValue} {incomingContract.payValue}");
 
         float payValue = (int)incomingContract.payValue / (int)candidatesVariables.payValue;
