@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandidateObject
   candidateName: Carl Clarkson
   desiredPay: 1
-  desiredLenght: 3
-  desiredBenefits: 1
+  desiredLength: 1
+  desiredBenefits: 2
   desperationThreshold: 0.25

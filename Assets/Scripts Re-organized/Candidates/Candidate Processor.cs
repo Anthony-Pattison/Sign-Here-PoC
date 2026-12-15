@@ -54,7 +54,7 @@ public class CandidateProcessor : MonoBehaviour
     }
     public bool Accepted()
     {
-        return satisfactionValue >= 1;
+        return satisfactionValue >= _currentCandidate.desperationThreshold;
     }
     public CandidateData GetCurrentCandidate()
     {

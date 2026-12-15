@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CandidateObject
   candidateName: Jyoti Devi
   desiredPay: 1
-  desiredLenght: 1
+  desiredLength: 1
   desiredBenefits: 3
   desperationThreshold: 0.5

@@ -5,9 +5,9 @@ using UnityEngine.InputSystem;
 public class Document : MonoBehaviour
 {
     [SerializeField] Memo memoInfo;
-    [SerializeField] Canvas memoCanvas;
+    [SerializeField] Canvas documentCanvas;
     [SerializeField] TMP_Text textbox;
-    private bool justOpened = false;
+    private bool isOpen = false;
     [SerializeField] bool isContract;
     private void Start()
     {
@@ -18,13 +18,13 @@ public class Document : MonoBehaviour
     }
     private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && !justOpened && !isContract) memoCanvas.enabled = false;
-        justOpened = false;
+        if (Mouse.current.leftButton.wasPressedThisFrame && !isOpen && !isContract) documentCanvas.enabled = false;
+        isOpen = false;
     }
     private void OnMouseDown()
     {
-        memoCanvas.enabled = true;
-        justOpened = true;
+        documentCanvas.enabled = true;
+        isOpen = true;
     }
 
 }

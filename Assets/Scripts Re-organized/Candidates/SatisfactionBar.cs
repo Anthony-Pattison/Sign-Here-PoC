@@ -20,7 +20,7 @@ public class SatisfactionBar : MonoBehaviour
     [SerializeField] RectTransform _desperationLow;
     float desperation = 0;
     float previousSas = 0f;
-    Coroutine thisCor;
+    Coroutine barChangeRoutine;
 
     private void Awake()
     {
@@ -35,7 +35,7 @@ public class SatisfactionBar : MonoBehaviour
     void changeSasBar(float value)
     {
         value = Mathf.Clamp(value, 0, 1);
-        thisCor = StartCoroutine(changeValueDisplay(value, _satisfactionBarImage));
+        barChangeRoutine = StartCoroutine(changeValueDisplay(value, _satisfactionBarImage));
     }
     private void setDesperation(CandidateData person)
     {
@@ -69,7 +69,7 @@ public class SatisfactionBar : MonoBehaviour
             background.fillAmount = t / 1;
             previousSas = value;
             if (t == value)
-                StopCoroutine(thisCor);
+                StopCoroutine(barChangeRoutine);
             yield return null;
         }
 
@@ -80,7 +80,7 @@ public class SatisfactionBar : MonoBehaviour
             background.fillAmount = t / 1;
             previousSas = value;
             if (t == value)
-                StopCoroutine(thisCor);
+                StopCoroutine(barChangeRoutine);
             yield return null;
         }
     }
