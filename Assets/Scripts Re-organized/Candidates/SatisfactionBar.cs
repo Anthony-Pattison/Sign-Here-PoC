@@ -65,8 +65,8 @@ public class SatisfactionBar : MonoBehaviour
         while (t < value)
         {
             t += .5f * Time.deltaTime;
-            background.color = Color.Lerp(_lowSatisfactionColor, _highSatisfactionColor, t / desperation);
             background.fillAmount = t / 1;
+            background.color = (t<desperation)? _lowSatisfactionColor : _highSatisfactionColor;
             previousSas = value;
             if (t == value)
                 StopCoroutine(barChangeRoutine);
@@ -76,8 +76,8 @@ public class SatisfactionBar : MonoBehaviour
         while (t > value)
         {
             t -= .5f * Time.deltaTime;
-            background.color = Color.Lerp(_lowSatisfactionColor, _highSatisfactionColor, t / desperation);
             background.fillAmount = t / 1;
+            background.color = (t < desperation) ? _lowSatisfactionColor : _highSatisfactionColor;
             previousSas = value;
             if (t == value)
                 StopCoroutine(barChangeRoutine);

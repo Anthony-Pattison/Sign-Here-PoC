@@ -765,9 +765,21 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'CONTRACT \n\nPAY: LONG TERM
+  m_text: 'CONTRACT \n\n
 
-    LENGTH: '
+    LENGTH: LONG TERM
+
+
+    PAY: MEDIUM PAY
+
+
+    LENGTH:
+    SHORT TERM
+
+
+
+
+    SIGN HERE:_____________'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -833,7 +845,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -6.998379, y: -5.4451313, z: -7.708565, w: -8.67126}
+  m_margin: {x: -6.998379, y: -6.87348, z: -7.708565, w: -8.67126}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -8237,7 +8249,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 14.9}
+  m_AnchoredPosition: {x: 0, y: 0.9}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1408197714
@@ -11596,7 +11608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4717031090937297361, guid: 7a7f519edaed6224aa5f8916261fe8af, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6779454751326205246, guid: 7a7f519edaed6224aa5f8916261fe8af, type: 3}
       propertyPath: m_LocalScale.x

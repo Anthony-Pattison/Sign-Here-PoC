@@ -32,14 +32,14 @@ public class Faxmachine : MonoBehaviour
     {
         Vector3 startPos = document.transform.position = transform.position;
         float currentTime = 0;
+        Rigidbody docRB = document.GetComponent<Rigidbody>();
         while (currentTime < printTime)
         {
             currentTime += Time.deltaTime;
             document.transform.position = Vector3.Lerp(startPos, transform.right * printDist + startPos, (currentTime / printTime));
-            Debug.Log(document.transform.position);
+            docRB.linearVelocity = Vector3.zero;
             yield return null;
         }
-        document.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         printingRoutine = null;
     }
 }
