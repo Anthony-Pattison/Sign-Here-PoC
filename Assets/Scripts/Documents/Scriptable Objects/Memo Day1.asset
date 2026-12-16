@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Memo Day1
   m_EditorClassIdentifier: Assembly-CSharp::Memo
   Text: 'Employee #42917, \n\nCongrats on your appointment to this position. We look
-    forward to seeing what you can do for this company.\n\nRegards, Management '
+    forward to seeing what you can do for this company. Ring the bell to call your
+    first candidate.\n\nRegards, Management '
