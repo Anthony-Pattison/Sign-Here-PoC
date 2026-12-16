@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
   nameOfSpeaker: Carl Clarkson
-  Dialague: "I\u2019m sorry I don\u2019t think that will work for me, but best of
-    luck!"
+  Dialague: "I\u2019m sorry I really need those benefits. I can\u2019t afford to
+    leave my kids without healthcare\u2026"

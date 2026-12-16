@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7deed60c9e5b1b344a8d5f4582f1e093, type: 3}
   m_Name: Memo Day3
   m_EditorClassIdentifier: Assembly-CSharp::Memo
-  Text: 'Employee #42917,\n\nYour goal is to secure a long-term contract, with a
-    low-range salary, and some benefits at the most.\n\nRegards, Management '
+  Text: "Employee #42917,\\n\\nYour goal is to secure a mid-term or longer contract,
+    with at most a mid-range salary, and no benefits. Today\u2019s candidates are
+    hungry, they\u2019ll be grateful for whatever we offer them.\\n\\nRegards, Management "

@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
   nameOfSpeaker: Yulia Petrescu
-  Dialague: "Hello I\u2019m here for the contract position."
+  Dialague: "Hello I\u2019m here for the contract position. I expect you to fulfill
+    my expectations."

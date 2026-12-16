@@ -12,6 +12,7 @@ public class EndOfDayEvaluation : MonoBehaviour
     [Header("Saivngs Bar Change Amounts")]
     [SerializeField] float expensesDecreaseAmount;
     [SerializeField] float incomeIncreaseAmount;
+    [SerializeField] Button nextDayButton;
     private void OnEnable()
     {
         StartCoroutine(ShowCanvasGroupsInSequence());
@@ -25,7 +26,7 @@ public class EndOfDayEvaluation : MonoBehaviour
 
         Income.alpha = 1;
         yield return ChangeSliderValue(incomeIncreaseAmount);
-
+        nextDayButton.interactable = true;
         NetChange.alpha = 1;
     }
     private IEnumerator ChangeSliderValue(float changeAmount)

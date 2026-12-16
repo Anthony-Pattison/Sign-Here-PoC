@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
   nameOfSpeaker: Jyoti Devi
-  Dialague: "Oh I\u2019m really sorry I don\u2019t think I can. I\u2019m sorry, bye!"
+  Dialague: ...

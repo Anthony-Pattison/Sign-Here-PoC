@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7deed60c9e5b1b344a8d5f4582f1e093, type: 3}
   m_Name: Memo Day2
   m_EditorClassIdentifier: Assembly-CSharp::Memo
-  Text: 'Employee #42917,\n\nWe are looking for a long-term candidate with a mid-range
-    or lower salary.\n\nRegards, Management '
+  Text: 'Employee #42917,\n\nWe need to impose some restrictions on new hires. We
+    are looking for a candidate with a mid-range or lower salary and we cannot offer
+    benefits at this time.\n\nRegards, Management '

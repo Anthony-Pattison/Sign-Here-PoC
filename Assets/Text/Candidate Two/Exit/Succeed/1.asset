@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
   nameOfSpeaker: Carl Clarkson
-  Dialague: That sounds great, thank you so much!
+  Dialague: "That sounds great, thank you so much! I can\u2019t wait to tell the
+    kids the good news."

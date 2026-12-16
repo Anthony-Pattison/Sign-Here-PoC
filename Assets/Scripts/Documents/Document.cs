@@ -23,6 +23,7 @@ public class Document : MonoBehaviour
     }
     private void OnMouseDown()
     {
+        Debug.Log("Click detected");
         documentCanvas.enabled = true;
         isOpen = true;
     }

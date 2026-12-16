@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7deed60c9e5b1b344a8d5f4582f1e093, type: 3}
   m_Name: Memo Day1
   m_EditorClassIdentifier: Assembly-CSharp::Memo
-  Text: 'Employee #42917, \n\nCongratulations on your new position! We hope you''ll
-    find your new job hiring suitable candidates.\n\nRegards, Management '
+  Text: 'Employee #42917, \n\nCongrats on your appointment to this position. We look
+    forward to seeing what you can do for this company.\n\nRegards, Management '

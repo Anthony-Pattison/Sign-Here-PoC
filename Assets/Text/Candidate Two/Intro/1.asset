@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::textDialogue
   textName: Name of Dialogue
   nameOfSpeaker: Carl Clarkson
-  Dialague: "Nice to meet you, my name\u2019s Carl!"
+  Dialague: "Nice to meet you, the name\u2019s Carl! I was hoping we could come to
+    an agreement about me working at your company."
