@@ -18,8 +18,6 @@ public class EndOfDayEvaluation : MonoBehaviour
     }
     private IEnumerator ShowCanvasGroupsInSequence()
     {
-        Debug.Log("Coroutine running");
-        savingsBar.gameObject.SetActive(true);
         yield return new WaitForSeconds(lingerTime);
 
         Expenses.alpha = 1;
