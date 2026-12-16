@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Yulia PetrescuSO
   m_EditorClassIdentifier: Assembly-CSharp::CandidateObject
   candidateName: Yulia Petrescu
-  desiredPay: 2
-  desiredLength: 2
+  desiredPay: 3
+  desiredLength: 3
   desiredBenefits: 3
-  desperationThreshold: 0.3
+  desperationThreshold: 0.851

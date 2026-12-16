@@ -51,17 +51,10 @@ public class DayFinished : MonoBehaviour
         quotaSalary = Mathf.CeilToInt(placeHolderData.reachedSalary * 1.25f); //Candidate wants 25% more than the player offered, so player saves money
         //Mathf. ceil to int rounds up to nearest whole number
     }
-
-    void Update()
-    {
-        
-    }
-
     public void StartDailyScore()
     {
         StartCoroutine(DailyScore());
     }
-
     public IEnumerator DailyScore()
     {
         Debug.Log("DayFinished: DailyScore started");
@@ -81,7 +74,7 @@ public class DayFinished : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         //Title text shakes to start the screen
-        foreach (RectTransform title in shakeTexts) StartCoroutine(Shake(title));
+        //foreach (RectTransform title in shakeTexts) StartCoroutine(Shake(title));
 
         yield return new WaitForSeconds(shakeDuration);
 
@@ -93,18 +86,18 @@ public class DayFinished : MonoBehaviour
         //Final number score based on where the bar ended up (0 - 1000)
         int finalScore = Mathf.RoundToInt(scoreBar.value * 1000f);
         scoreText.gameObject.SetActive(true);
-        yield return Pop(scoreText.rectTransform, 0.4f, 0f, 1f);
+        //yield return Pop(scoreText.rectTransform, 0.4f, 0f, 1f);
 
         //Count the score up from 0
         float timer = 0f;
         while (timer < 1.5f)
         {
             timer += Time.deltaTime;
-            scoreText.text = "SCORE: " + Mathf.RoundToInt(Mathf.Lerp(0, finalScore, timer / 1.5f));
+            scoreText.text = "TOTAL: " + Mathf.RoundToInt(Mathf.Lerp(0, finalScore, timer / 1.5f));
             yield return null;
         }
-        scoreText.text = "SCORE: " + finalScore;
-        StartCoroutine(Shake(scoreText.rectTransform));
+        scoreText.text = "TOTAL: " + finalScore;
+        //StartCoroutine(Shake(scoreText.rectTransform));
         StartCoroutine(EndDay());
     }
 
@@ -115,7 +108,7 @@ public class DayFinished : MonoBehaviour
         text.color = Color.white;
         text.text = label + "\nReached: " + reachedString;
         text.gameObject.SetActive(true);
-        yield return Pop(text.rectTransform, 0.4f, 0f, 1f); //Pop in
+        //yield return Pop(text.rectTransform, 0.4f, 0f, 1f); //Pop in
 
         yield return new WaitForSeconds(1f); //Pause, then the quota pops in on the right
 
@@ -126,8 +119,8 @@ public class DayFinished : MonoBehaviour
         quotaText.color = resultColor;
         quotaText.text = "\nQuota: " + quotaString; //Starts with a new line so it lines up with the reached line
         quotaText.gameObject.SetActive(true);
-        StartCoroutine(Pop(quotaText.rectTransform, 0.4f, 0f, 1f));
-        StartCoroutine(Shake(text.rectTransform)); //Reached text gives a little pop too
+        //StartCoroutine(Pop(quotaText.rectTransform, 0.4f, 0f, 1f));
+        //StartCoroutine(Shake(text.rectTransform)); //Reached text gives a little pop too
 
         //Bar moves by how far reached was from quota. Each result can move it up to 1/6 of the bar
         float change = Mathf.Clamp((float)(quota - reached) / quota, -1f, 1f) / 6f;
@@ -135,8 +128,8 @@ public class DayFinished : MonoBehaviour
         yield return MoveBar(scoreBar.value + change);
 
         yield return new WaitForSeconds(0.5f);
-        StartCoroutine(Pop(quotaText.rectTransform, 0.3f, 1f, 0f)); //Pop out both
-        yield return Pop(text.rectTransform, 0.3f, 1f, 0f);
+        //StartCoroutine(Pop(quotaText.rectTransform, 0.3f, 1f, 0f)); //Pop out both
+        //yield return Pop(text.rectTransform, 0.3f, 1f, 0f);
         text.gameObject.SetActive(false);
         quotaText.gameObject.SetActive(false);
     }

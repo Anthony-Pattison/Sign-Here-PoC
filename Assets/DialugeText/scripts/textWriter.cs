@@ -107,6 +107,7 @@ public class textWriter : MonoBehaviour
         // turn both the confirm image off an turn the animation off
         setAnimator(animationConfirm, animBoolName, false);
         doneDisplaying = true;
+        CandidateProcessor.Instance.UE_CandidateInteraction?.Invoke();
         uiText.text = "";
     }
 

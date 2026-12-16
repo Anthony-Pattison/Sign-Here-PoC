@@ -5,10 +5,10 @@ using UnityEngine.Events;
 
 public class CandidateMovement : MonoBehaviour
 {
-    [SerializeField] ContractSender _contractSender;
+    [SerializeField] EndOfDayEvaluation endDayManager;
     [SerializeField] Transform windowPosition, leavePosition;
     [SerializeField] float timeToReachPosition;
-    public static Action OnCallCandidateToWindow, OnEvaluateContract;
+    public static Action OnCallCandidateToWindow, OnEvaluateContract, OnCandidateArrivedAtWindow;
     private float timePassed;
     private void OnEnable()
     {
@@ -44,10 +44,9 @@ public class CandidateMovement : MonoBehaviour
         if (destination == windowPosition.position)
         {
             CandidateProcessor.Instance.UE_ChangeCandidateState.Invoke(CandidateState.IntroducingDialogue);
-            _contractSender.SendContract();
         } else
         {
-            PlaceHolderData.Instance.CompleteDayUI();
+            endDayManager.gameObject.SetActive(true);
         }
     }
 }

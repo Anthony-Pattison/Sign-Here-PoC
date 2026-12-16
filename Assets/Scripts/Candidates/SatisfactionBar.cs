@@ -26,7 +26,14 @@ public class SatisfactionBar : MonoBehaviour
     {
         UE_satisfactionBarChange.AddListener(changeSasBar);
         _candidateProcesser.UE_NewCandidate.AddListener(setDesperation);
+        CandidateProcessor.Instance.UE_CandidateInteraction.AddListener(ShowSatisfactionBar);
+        gameObject.SetActive(false);
         setBarColor(_lowSatisfactionColor);
+    }
+    void ShowSatisfactionBar()
+    {
+        gameObject.SetActive(true);
+        CandidateProcessor.Instance.UE_CandidateInteraction.RemoveListener(ShowSatisfactionBar);
     }
     void setBarColor(Color desiredColor)
     {
@@ -40,11 +47,12 @@ public class SatisfactionBar : MonoBehaviour
     private void setDesperation(CandidateData person)
     {
         desperation = person.desperationThreshold;
-        HandleDesperation(desperation);
+        _desperationBar.position = Vector3.Lerp(_desperationLow.position, _desperationHeight.position, _candidateProcesser.GetCurrentCandidate().desperationThreshold / 1);
     }
+
     public void HandleDesperation(float desperation)
     {
-        StartCoroutine(setDesperation(desperation));   
+        StartCoroutine(setDesperation(desperation));
     }
 
     IEnumerator setDesperation(float value)
@@ -54,7 +62,6 @@ public class SatisfactionBar : MonoBehaviour
         while (t < value)
         {
             t += .1f * Time.deltaTime;
-            _desperationBar.position = Vector3.Lerp(_desperationLow.position, _desperationHeight.position, t / 1);
             yield return null;
         }
     }

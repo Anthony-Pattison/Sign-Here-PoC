@@ -9,6 +9,7 @@ public class CandidateProcessor : MonoBehaviour
     [SerializeField] ContractProcesser _processer;
 
     public UnityEvent<CandidateData> UE_NewCandidate;
+    public UnityEvent UE_CandidateInteraction;
     public UnityEvent<CandidateState> UE_ChangeCandidateState;
     public float satisfactionValue;
 
