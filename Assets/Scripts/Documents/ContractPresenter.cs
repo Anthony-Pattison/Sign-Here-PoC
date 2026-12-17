@@ -33,9 +33,19 @@ public class ContractPresenter : MonoBehaviour
 
     private void Start()
     {
+        _bar.BarEnabled = () =>
+        {
+            TriggerBar();
+        };
         _candidateProcesser.UE_NewCandidate.AddListener(setContractVaribles);
     }
-
+    void TriggerBar()
+    {
+        conPay = (Pay)1;
+        conLen = (Length)1;
+        conBene = (Benefits)1;
+        saifactionBarEvaluate();
+    }
     public void payChange(int payIndex)
     {
         Debug.Log(payIndex);

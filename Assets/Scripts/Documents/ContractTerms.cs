@@ -1,17 +1,15 @@
 public enum Pay
 {
-    None,
-    Low,
-    Medium,
-    High,
+    Low = 1,
+    Medium = 2,
+    High = 3,
 }
 
 public enum Length
 {
-    None,
-    Short,
-    Medium,
-    Long,
+    Short = 1,
+    Medium = 2,
+    Long = 3,
 }
 
 public enum Benefits

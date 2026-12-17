@@ -583,7 +583,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Total........................
+  m_text: Total.......................
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -2377,7 +2377,7 @@ MonoBehaviour:
   endDayManager: {fileID: 805204155}
   windowPosition: {fileID: 1330431346}
   leavePosition: {fileID: 239293798}
-  timeToReachPosition: 3
+  timeToReachPosition: 1.75
 --- !u!136 &272388151
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2457,7 +2457,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 272388149}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -5495902117074765545, guid: 7d3542707840853458e6f8ad1f086153, type: 3}
 --- !u!4 &272388154
 Transform:
   m_ObjectHideFlags: 0
@@ -2467,8 +2467,8 @@ Transform:
   m_GameObject: {fileID: 272388149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.07, y: 0, z: -6.44}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -3.059, y: 0.438, z: -6.4373}
+  m_LocalScale: {x: 0.6818, y: 0.6818, z: 0.6818}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -5388,6 +5388,7 @@ MonoBehaviour:
   expensesDecreaseAmount: -0.2
   incomeIncreaseAmount: 0.1
   nextDayButton: {fileID: 165577443}
+  satisfactionBar: {fileID: 1878438165}
 --- !u!114 &805204156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6778,7 +6779,7 @@ Transform:
   m_GameObject: {fileID: 1000463277}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.82147, y: 0, z: -7.55999}
+  m_LocalPosition: {x: -2.82147, y: 0.388545, z: -7.55999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8865,7 +8866,7 @@ Transform:
   m_GameObject: {fileID: 1330431345}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.74, y: 0, z: 1.1199899}
+  m_LocalPosition: {x: 2.91, y: 0, z: 1.1199899}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10823,7 +10824,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: $152
+  m_text: -$152
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
@@ -18,6 +19,7 @@ public class SatisfactionBar : MonoBehaviour
 
     [SerializeField] RectTransform _desperationHeight;
     [SerializeField] RectTransform _desperationLow;
+    public Action BarEnabled;
     float desperation = 0;
     float previousSas = 0f;
     Coroutine barChangeRoutine;
@@ -29,6 +31,10 @@ public class SatisfactionBar : MonoBehaviour
         CandidateProcessor.Instance.UE_CandidateInteraction.AddListener(ShowSatisfactionBar);
         gameObject.SetActive(false);
         setBarColor(_lowSatisfactionColor);
+    }
+    private void OnEnable()
+    {
+        BarEnabled?.Invoke();
     }
     void ShowSatisfactionBar()
     {
